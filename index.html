@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formules de Base en Électricité</title>
+    <style>
+        :root {
+            --primary-color: #4a6baf;
+            --secondary-color: #f05454;
+            --accent-color: #16c79a;
+            --background-color: #f5f5f5;
+            --text-color: #333;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            padding: 20px;
+        }
+        
+        .academic-header {
+            text-align: center;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            animation: academicPulse 3s infinite alternate;
+        }
+        
+        @keyframes academicPulse {
+            0% { 
+                transform: scale(1);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            }
+            100% { 
+                transform: scale(1.02);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+            }
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: headerGlow 3s infinite alternate;
+        }
+        
+        @keyframes headerGlow {
+            0% { box-shadow: 0 4px 15px rgba(74, 107, 175, 0.4); }
+            100% { box-shadow: 0 4px 25px rgba(74, 107, 175, 0.8); }
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .formulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .formula-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .formula-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .formula-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            animation: titlePulse 2s infinite;
+        }
+        
+        @keyframes titlePulse {
+            0% { color: var(--primary-color); }
+            50% { color: var(--secondary-color); }
+            100% { color: var(--primary-color); }
+        }
+        
+        .formula-equation {
+            font-size: 1.8rem;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 8px;
+            font-family: 'Cambria Math', serif;
+            animation: equationGlow 4s infinite alternate;
+        }
+        
+        @keyframes equationGlow {
+            0% { box-shadow: 0 0 5px rgba(74, 107, 175, 0.3); }
+            100% { box-shadow: 0 0 15px rgba(74, 107, 175, 0.6); }
+        }
+        
+        .formula-definition {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .variables-list {
+            list-style-type: none;
+            margin-top: 15px;
+        }
+        
+        .variables-list li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .variables-list li:before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            animation: bulletPulse 2s infinite;
+        }
+        
+        @keyframes bulletPulse {
+            0% { color: var(--accent-color); }
+            50% { color: var(--secondary-color); }
+            100% { color: var(--accent-color); }
+        }
+        
+        .unit {
+            font-style: italic;
+            color: var(--secondary-color);
+        }
+        
+        .animation-area {
+            height: 100px;
+            margin-top: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .electron {
+            width: 15px;
+            height: 15px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            position: absolute;
+            animation: electronMove 3s infinite linear;
+        }
+        
+        @keyframes electronMove {
+            0% { transform: translateX(-50px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(250px); opacity: 0; }
+        }
+        
+        .current-flow {
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            position: absolute;
+            animation: currentFlow 2s infinite linear;
+        }
+        
+        @keyframes currentFlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .voltage-animation {
+            width: 80%;
+            height: 60px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .voltage-wave {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                var(--accent-color) 10px,
+                var(--accent-color) 20px
+            );
+            animation: voltageWave 4s infinite linear;
+        }
+        
+        @keyframes voltageWave {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .formulas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .academic-header {
+                font-size: 1rem;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête académique avec le nom du Dr A. BLORFAN -->
+        <div class="academic-header">
+            Cours en STI2D - Électricité Fondamentale<br>
+            Dr A. BLORFAN - Année Académique 2025/2026
+        </div>
+        
+        <header>
+            <h1>Formules de Base en Électricité</h1>
+            <p>Découvrez les concepts fondamentaux de l'électricité avec des animations interactives</p>
+        </header>
+        
+        <div class="formulas-grid">
+            <!-- Loi d'Ohm -->
+            <div class="formula-card">
+                <h2 class="formula-title">Loi d'Ohm</h2>
+                <div class="formula-equation">U = R × I</div>
+                <p class="formula-definition">La loi d'Ohm établit la relation entre la tension (U), la résistance (R) et l'intensité du courant (I) dans un circuit électrique.</p>
+                <ul class="variables-list">
+                    <li><strong>U</strong> : Tension électrique <span class="unit">(en volts, V)</span></li>
+                    <li><strong>R</strong> : Résistance <span class="unit">(en ohms, Ω)</span></li>
+                    <li><strong>I</strong> : Intensité du courant <span class="unit">(en ampères, A)</span></li>
+                </ul>
+                <div class="animation-area">
+                    <div class="current-flow"></div>
+                    <div class="electron" style="animation-delay: 0s;"></div>
+                    <div class="electron" style="animation-delay: 0.5s;"></div>
+                    <div class="electron" style="animation-delay: 1s;"></div>
+                </div>
+            </div>
+            
+            <!-- Puissance électrique -->
+            <div class="formula-card">
+                <h2 class="formula-title">Puissance Électrique</h2>
+                <div class="formula-equation">P = U × I</div>
+                <p class="formula-definition">La puissance électrique (P) représente la quantité d'énergie électrique consommée ou produite par unité de temps.</p>
+                <ul class="variables-list">
+                    <li><strong>P</strong> : Puissance <span class="unit">(en watts, W)</span></li>
+                    <li><strong>U</strong> : Tension électrique <span class="unit">(en volts, V)</span></li>
+                    <li><strong>I</strong> : Intensité du courant <span class="unit">(en ampères, A)</span></li>
+                </ul>
+                <div class="animation-area">
+                    <div class="voltage-animation">
+                        <div class="voltage-wave"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Énergie électrique -->
+            <div class="formula-card">
+                <h2 class="formula-title">Énergie Électrique</h2>
+                <div class="formula-equation">E = P × t</div>
+                <p class="formula-definition">L'énergie électrique (E) est le produit de la puissance consommée par la durée d'utilisation.</p>
+                <ul class="variables-list">
+                    <li><strong>E</strong> : Énergie <span class="unit">(en joules, J ou en kilowattheures, kWh)</span></li>
+                    <li><strong>P</strong> : Puissance <span class="unit">(en watts, W)</span></li>
+                    <li><strong>t</strong> : Temps <span class="unit">(en secondes, s ou en heures, h)</span></li>
+                </ul>
+                <div class="animation-area">
+                    <div class="current-flow" style="background: linear-gradient(90deg, transparent, var(--accent-color), transparent);"></div>
+                    <div class="electron" style="background-color: var(--accent-color); animation-delay: 0.2s;"></div>
+                    <div class="electron" style="background-color: var(--accent-color); animation-delay: 0.7s;"></div>
+                    <div class="electron" style="background-color: var(--accent-color); animation-delay: 1.2s;"></div>
+                </div>
+            </div>
+            
+            <!-- Résistance d'un conducteur -->
+            <div class="formula-card">
+                <h2 class="formula-title">Résistance d'un Conducteur</h2>
+                <div class="formula-equation">R = ρ × (L / S)</div>
+                <p class="formula-definition">La résistance d'un conducteur dépend de sa résistivité (ρ), de sa longueur (L) et de sa section (S).</p>
+                <ul class="variables-list">
+                    <li><strong>R</strong> : Résistance <span class="unit">(en ohms, Ω)</span></li>
+                    <li><strong>ρ</strong> : Résistivité du matériau <span class="unit">(en ohm-mètre, Ω·m)</span></li>
+                    <li><strong>L</strong> : Longueur du conducteur <span class="unit">(en mètres, m)</span></li>
+                    <li><strong>S</strong> : Section du conducteur <span class="unit">(en mètres carrés, m²)</span></li>
+                </ul>
+                <div class="animation-area">
+                    <div class="current-flow"></div>
+                    <div class="electron" style="animation-delay: 0.1s;"></div>
+                    <div class="electron" style="animation-delay: 0.6s;"></div>
+                    <div class="electron" style="animation-delay: 1.1s;"></div>
+                    <div class="electron" style="animation-delay: 1.6s;"></div>
+                </div>
+            </div>
+            
+            <!-- Loi des nœuds -->
+            <div class="formula-card">
+                <h2 class="formula-title">Loi des Nœuds (Kirchhoff)</h2>
+                <div class="formula-equation">Σ I<sub>entrant</sub> = Σ I<sub>sortant</sub></div>
+                <p class="formula-definition">Dans un nœud d'un circuit électrique, la somme des courants entrants est égale à la somme des courants sortants.</p>
+                <ul class="variables-list">
+                    <li><strong>I<sub>entrant</sub></strong> : Courants entrants au nœud</li>
+                    <li><strong>I<sub>sortant</sub></strong> : Courants sortants du nœud</li>
+                </ul>
+                <div class="animation-area">
+                    <div class="current-flow" style="width: 50%; left: 0;"></div>
+                    <div class="current-flow" style="width: 50%; right: 0;"></div>
+                    <div class="electron" style="left: 10%; animation-delay: 0s;"></div>
+                    <div class="electron" style="left: 10%; animation-delay: 0.4s;"></div>
+                    <div class="electron" style="right: 10%; animation-delay: 0.2s;"></div>
+                    <div class="electron" style="right: 10%; animation-delay: 0.6s;"></div>
+                </div>
+            </div>
+            
+            <!-- Loi des mailles -->
+            <div class="formula-card">
+                <h2 class="formula-title">Loi des Mailles (Kirchhoff)</h2>
+                <div class="formula-equation">Σ U = 0</div>
+                <p class="formula-definition">Dans une maille fermée d'un circuit électrique, la somme algébrique des tensions est nulle.</p>
+                <ul class="variables-list">
+                    <li><strong>U</strong> : Tension aux bornes de chaque composant</li>
+                </ul>
+                <div class="animation-area">
+                    <div class="voltage-animation" style="width: 90%; height: 70%;">
+                        <div class="voltage-wave" style="animation-duration: 6s;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 - Cours en STI2D - Dr A. BLORFAN - Année Académique 2025/2026</p>
+        </footer>
+    </div>
+</body>
+</html>
